@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #f1f5f9;
+            overflow: hidden;
+        }
+
+        .navbar {
+            background-color: #e9f0fc;
+            z-index: 3;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-content {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            margin-top: -20px;
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            z-index: 2;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+            z-index: 2;
+        }
+
+        .video-box {
+            border: 2px solid #ced4da;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #fff;
+            max-width: 640px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-box img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .btn-detect {
+            background-color: #0d6efd;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 5px;
+        }
+
+        #particles-js {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .video-box {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light px-4">
+        <a class="navbar-brand fw-bold text-primary animate__animated animate__fadeIn animate__fast"
+            style="font-size: 30px;" href="#">ActScan</a>
+        <div class="ms-auto">
+            <a href="{{ url_for('dashboard') }}"
+                class="me-3 btn btn-detect animate__animated animate__fadeIn animate__fast">Home</a>
+            <a href="{{ url_for('detect') }}"
+                class="btn btn-detect animate__animated animate__fadeIn animate__fast">Detect</a>
+            <a href="#" class="btn text-decoration-none animate__animated animate__fadeIn animate__fast">Live</a>
+        </div>
+    </nav>
+
+    <div class="main-content text-center">
+        <h1 class="title">LIVE DETECTION</h1>
+        <p class="subtitle">Melihat deteksi aktivitas secara real-time melalui kamera</p>
+        <div class="video-box mx-auto">
+            <img src="{{ url_for('video_feed') }}" alt="Live Stream" id="liveStream">
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script>
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 70 },
+                color: { value: '#e3eaf8' },
+                size: { value: 3 },
+                shape: { type: 'polygon' },
+                move: { speed: 2 },
+                line_linked: {
+                    enable: true,
+                    distance: 100,
+                    color: '#0d6efd',
+                    opacity: 0.5,
+                    width: 1.5
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: false },
+                    onclick: { enable: false },
+                    resize: true
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

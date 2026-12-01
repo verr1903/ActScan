@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Hasil Deteksi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            /* Mencegah scroll */
+            height: 100%;
+            background-color: #f1f5f9;
+        }
+
+        @media (max-width: 768px),
+        (max-height: 700px) {
+
+            html,
+            body {
+                overflow: auto;
+                height: auto;
+            }
+
+            .main-content {
+                flex-direction: column;
+                padding: 20px;
+                height: auto;
+            }
+
+        }
+
+        .navbar {
+            background-color: #e9f0fc;
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+
+
+        .main-content {
+            min-height: calc(80vh - 10px);
+            /* tinggi viewport dikurangi navbar */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+        }
+
+        .result-box {
+            background-color: #e9f0f7;
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0d3b66;
+            margin-bottom: 7px;
+        }
+
+        .subtitle {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .prediction {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0d3b66;
+        }
+
+        .fixed-img {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-detect {
+            background-color: #0d6efd;
+            color: white;
+            padding: 6px 20px;
+            border-radius: 5px;
+        }
+
+        #particles-js {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light px-4">
+        <a class="navbar-brand fw-bold text-primary animate__animated animate__fadeIn animate__fast"
+            style="font-size: 30px;" href="#">ActScan</a>
+        <div class="ms-auto">
+            <a href="{{ url_for('dashboard') }}"
+                class="me-3 btn btn-detect animate__animated animate__fadeIn animate__fast">Home</a>
+            <a href="#"
+                class="text-decoration-none text-dark me-4 animate__animated animate__fadeIn animate__fast">Detect</a>
+            <a href="{{ url_for('video') }}"
+                class="btn btn-detect animate__animated animate__fadeIn animate__fast">Live</a>
+        </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <div class="main-content mb-1">
+        <div class="result-box" style="z-index: 2;">
+            <h2 class="title">HASIL DETEKSI</h2>
+            <p class="subtitle">Berikut hasil deteksi berdasarkan gambar yang diberikan</p>
+            <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="fixed-img" alt="Gambar Deteksi">
+            <p class="prediction">Aktivitas: {{ prediction }}</p>
+            <a href="{{ url_for('detect') }}" class="btn btn-primary btn-custom ">Prediksi Gambar Lain</a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+    <script>
+        particlesJS('particles-js', {
+            particles: {
+                number: {
+                    value: 70
+                },
+                color: {
+                    value: '#e3eaf8'
+                },
+                size: {
+                    value: 3
+                },
+                shape: {
+                    type: 'polygon'
+                },
+                move: {
+                    speed: 2
+                },
+                line_linked: {
+                    enable: true,
+                    distance: 100,
+                    color: '#0d6efd',
+                    opacity: 0.5,
+                    width: 1.5
+                }
+            },
+            interactivity: {
+                events: {
+                    onhover: {
+                        enable: false,
+                        mode: "repulse" // ini tidak akan aktif karena enable: false
+                    },
+                    onclick: {
+                        enable: false,
+                        mode: "push" // juga tidak aktif
+                    },
+                    resize: true
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
